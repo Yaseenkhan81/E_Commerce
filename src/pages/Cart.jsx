@@ -6,7 +6,7 @@ import CartTotal from '../components/CartTotal';
 import { toast } from 'react-toastify';
 
 const Cart = () => {
-  const { products, currency, cartItems, updateQuantity, navigate } = useContext(ShopContext);
+  const { products, currency, cartItems, updateQuantity, navigate, requireAuth } = useContext(ShopContext);
 
   const [cartData, setCartData] = useState([]);
 
@@ -33,7 +33,10 @@ const Cart = () => {
       toast.error('Your cart is empty!');
       return;
     }
-    navigate('/place-order');
+    // Require authentication before proceeding to checkout
+    requireAuth(() => {
+      navigate('/place-order');
+    });
   };
 
   return (

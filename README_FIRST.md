@@ -1,4 +1,4 @@
-# 🎉 READ ME FIRST - Forever E-commerce
+# 🎉 READ ME FIRST - Verozocd E-commerce
 
 ## ✅ EVERYTHING IS COMPLETE!
 

@@ -4,7 +4,7 @@ import Title from '../components/Title';
 import { toast } from 'react-toastify';
 
 const Orders = () => {
-  const { products, currency } = useContext(ShopContext);
+  const { products, currency, isAuthenticated, setShowLoginPopup } = useContext(ShopContext);
   const [trackingOrders, setTrackingOrders] = useState({});
 
   // Sample order data - in real app, this would come from backend
@@ -53,7 +53,23 @@ const Orders = () => {
         <Title text1={'MY'} text2={'ORDERS'} />
       </div>
 
-      {sampleOrders.length === 0 ? (
+      {!isAuthenticated ? (
+        <div className="text-center py-20 border rounded-lg bg-gray-50">
+          <div className="mb-6">
+            <svg className="w-20 h-20 mx-auto text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+            </svg>
+          </div>
+          <h3 className="text-xl font-semibold text-gray-800 mb-2">Login to View Orders</h3>
+          <p className="text-gray-500 mb-6">Please login to view your order history and track your orders</p>
+          <button
+            onClick={() => setShowLoginPopup(true)}
+            className="bg-black text-white px-8 py-3 text-sm hover:bg-gray-800 transition-colors rounded"
+          >
+            LOGIN NOW
+          </button>
+        </div>
+      ) : sampleOrders.length === 0 ? (
         <div className="text-center py-20">
           <p className="text-gray-500 mb-4">No orders yet</p>
           <button

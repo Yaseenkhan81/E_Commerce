@@ -13,6 +13,9 @@ const ShopContextProvider = (props) => {
   const [search, setSearch] = useState('');
   const [showSearch, setShowSearch] = useState(false);
   const [cartItems, setCartItems] = useState({});
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [user, setUser] = useState(null);
+  const [showLoginPopup, setShowLoginPopup] = useState(false);
 
   // Add item to cart
   const addToCart = async (itemId, size) => {
@@ -80,6 +83,31 @@ const ShopContextProvider = (props) => {
     return totalAmount;
   };
 
+  // Login function
+  const login = (userData) => {
+    setIsAuthenticated(true);
+    setUser(userData);
+    setShowLoginPopup(false);
+    toast.success(`Welcome ${userData.name || 'back'}!`);
+  };
+
+  // Logout function
+  const logout = () => {
+    setIsAuthenticated(false);
+    setUser(null);
+    toast.info('Logged out successfully');
+    navigate('/');
+  };
+
+  // Check if user needs to login for certain actions
+  const requireAuth = (callback) => {
+    if (isAuthenticated) {
+      callback();
+    } else {
+      setShowLoginPopup(true);
+    }
+  };
+
   const value = {
     products,
     currency,
@@ -94,6 +122,13 @@ const ShopContextProvider = (props) => {
     updateQuantity,
     getCartAmount,
     navigate,
+    isAuthenticated,
+    user,
+    login,
+    logout,
+    showLoginPopup,
+    setShowLoginPopup,
+    requireAuth,
   };
 
   return (
